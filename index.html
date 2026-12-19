@@ -7,6 +7,13 @@
     <link rel="stylesheet" href="style.css">
     <link rel="icon" href="mom.jpg">
     <meta name="robots" content="index, follow">
+    <script type="importmap">
+      {
+        "imports": {
+          "@chenglou/pretext": "https://cdn.jsdelivr.net/npm/@chenglou/pretext@1.0.0/+esm"
+        }
+      }
+    </script>
   </head>
   <body>
     <header>
@@ -35,7 +42,7 @@
         <article>
           <div>
             <p><small>Virtual Assistant | Remote Operations & Executive Support</small></p>
-            <h1>I make the messy stuff manageable.</h1>
+            <h1>I make <the-messy-stuff-manageable></the-messy-stuff-manageable></h1>
             <p><em>
               Administrative support, research, lead generation, CRM management and Google Sheets systems.
             </em></p>
@@ -47,8 +54,7 @@
             </p>
             <br>
             <p class="action-buttons">
-              <a class="action high" href="#pf">Explore my work &rarr;</a>
-              <a class="action" href="#cont" style="margin-left: 1ch;">Get in touch</a>
+              <a class="action high" href="#pf">Explore my work &rarr;</a><wbr><a class="action" href="#cont" style="margin-left: 1ch;">Get in touch</a>
             </p>
           </div>
         </article>
@@ -58,10 +64,7 @@
         <article>
           <img src="mom.jpg">
           <div>
-            <hgroup>
-              <p>About me</p>
-              <h2>So, who am I?</h2>
-            </hgroup>
+            <h2>So, who am I?</h2>
             <p>
               I'm Kaniz, a Virtual Assistant with a BSc in Computer Science and experience supporting international clients.
             </p>
@@ -88,12 +91,9 @@
 
       <section id="svc">
         <article>
-          <div class="grid">
-            <div class="desc">
-              <hgroup>
-                <p>Services</p>
-                <h2>What I do</h2>
-              </hgroup>
+          <div class="grid lined">
+            <div>
+              <h2>What I do</h2>
             </div>
             <div>
               <h3>Remote Operations & Administrative Support</h3>
@@ -151,10 +151,7 @@
         <article>
           <div class="grid">
             <div>
-              <hgroup>
-                <p>Selected work</p>
-                <h2>Things I've built and worked on</h2>
-              </hgroup>
+              <h2>Things I've built and worked on</h2>
             </div>
             <div>
               <div class="card">
@@ -258,10 +255,7 @@
       
       <section id="cont">
         <article>
-          <hgroup>
-            <p>Contact</p>
-            <h2>Have something I can help with?</h2>
-          </hgroup>
+          <h2>Have something I can help with?</h2>
           <p>I'm currently interested in project-based work with a clear scope, deliverables and deadlines. No guessing games about what needs doing or when it's due. That's better for everyone.</p>
           <p>Tell me a little about your project. Let's see if we're a good fit.</p>
           <div class="grid">
@@ -307,7 +301,9 @@
       </article>
     </footer>
     
-    <script>
+    <script type="module">
+      import { prepare, layout } from '@chenglou/pretext';
+    
       function expandNav() {
         let x = document.querySelector("nav");
         x.classList.toggle("responsive");
@@ -349,6 +345,74 @@
           changeTimeout = setTimeout(() => plusSlides(1), 5000);
         }
       }
+      
+      customElements.define("the-messy-stuff-manageable", class extends HTMLElement {
+        connectedCallback() {
+          const phrases = [
+            "the messy stuff manageable.",
+            "the moving parts keep moving.",
+          ];
+          
+          const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+          
+          this.preparedText = prepare(phrases.reduce((max, current) => 
+            current.length > max.length ? current : max
+          ), `${3.5 * rem}px Fraunces`);
+          
+          const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+
+          let phraseIndex = 0;
+          let charIndex = 0;
+          let deleting = false;
+          let timer;
+          
+          const adjust = () => this.parentElement.style.height = layout(this.preparedText, this.parentElement.clientWidth, Math.floor(1.25 * 3.5 * rem)).height + "px";
+          
+          adjust();
+          window.addEventListener("resize", adjust);
+
+          const tick = () => {
+            const phrase = phrases[phraseIndex];
+
+            if (reducedMotion.matches) {
+              this.textContent = phrase;
+              phraseIndex = (phraseIndex + 1) % phrases.length;
+              deleting = false;
+              charIndex = 0;
+              timer = setTimeout(tick, 3000);
+              return;
+            }
+
+            if (!deleting) {
+              charIndex++;
+              this.textContent = phrase.slice(0, charIndex);
+
+              if (charIndex >= phrase.length) {
+                deleting = true;
+                timer = setTimeout(tick, 1500);
+                return;
+              }
+            } else {
+              charIndex--;
+              this.textContent = phrase.slice(0, charIndex);
+
+              if (charIndex <= 0) {
+                deleting = false;
+                phraseIndex = (phraseIndex + 1) % phrases.length;
+              }
+            }
+
+            timer = setTimeout(tick, deleting ? 40 : 80);
+          };
+
+          this.stopTyping = () => clearTimeout(timer);
+          tick();
+        }
+        
+        disconnectedCallback() {
+          this.stopTyping?.();
+        }
+      });
     </script>
   </body>
 </html>

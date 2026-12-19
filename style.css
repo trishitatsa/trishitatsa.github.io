@@ -209,9 +209,34 @@ p.action-buttons {
   flex: 1 1 0;
 }
 
-.grid .desc {
+.grid.lined div:not(:last-child) {
   border-right: 1px solid color-mix(in srgb, transparent 90%, var(--dark-charcoal));
   padding-right: 1rem;
+}
+
+the-messy-stuff-manageable::after {
+  content: "";
+  display: inline-block;
+  width: 0.125ch;
+  height: 1.25em;
+  background-color: currentcolor;
+  vertical-align: text-bottom;
+  animation: sharp-blink 1s step-end infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  the-messy-stuff-manageable::after {
+    animation: none;
+  }
+}
+
+@keyframes sharp-blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
 }
 
 @media screen and (max-width: 1100px) {
