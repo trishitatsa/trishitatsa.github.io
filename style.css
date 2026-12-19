@@ -1,0 +1,389 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap');
+@import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css");
+
+* { box-sizing: border-box; }
+
+:root {
+  --sage-50:  #eef2e6; /* Pale mist background */
+  --sage-100: #d5ddcd;
+  --sage-200: #c2ceb6;
+  --sage-300: #afbe9f;
+  --sage-400: #9caf88; /* Primary sage green */
+  --sage-500: #899a78;
+  --sage-600: #74876a; /* Borders / accents */
+  --sage-700: #647157; /* CTAs */
+  --sage-800: #4a5a45; /* High-contrast text on light backgrounds */
+  --sage-900: #2d3326;
+  
+  --terracotta-50:  #f3e7e3;
+  --terracotta-100: #e5cbc3;
+  --terracotta-200: #d7b0a3;
+  --terracotta-300: #c99483;
+  --terracotta-400: #bb7963;
+  --terracotta-500: #aa634b;
+  --terracotta-600: #8a503d;
+  --terracotta-700: #6a3e2f;
+  --terracotta-800: #4a2b21;
+  --terracotta-900: #2b1913;
+
+  --alabaster-cream: #F8F5F2; /* soft, airy warm off-white */
+  --dark-charcoal:   #333333;
+  --soft-ivory:      ivory;
+}
+
+body {
+  font-family: "Courier New", monospace;
+  margin: 0;
+  padding: 0;
+  background-color: var(--soft-ivory);
+  color: var(--dark-charcoal);
+  --action-btn-col: var(--dark-charcoal);
+  --action-btn-hover-col: var(--soft-ivory);
+}
+
+h1, h2 {
+  font-family: Fraunces, serif;
+  font-weight: normal;
+}
+
+h1 { font-size: 3.5rem; }
+h2 { font-size: 2rem; }
+
+h3 {
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  color: var(--terracotta-400);
+}
+
+a {
+  color: currentcolor;
+}
+
+a:hover {
+  color: color-mix(in srgb, transparent 40%, currentcolor);
+}
+
+hgroup p {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  color: color-mix(in srgb, transparent 40%, var(--dark-charcoal));
+}
+
+hgroup h2 {
+  margin-top: 0;
+}
+
+header {
+  background-color: var(--soft-ivory);
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 2;
+  border-bottom: 1px solid var(--dark-charcoal);
+}
+
+nav {
+  display: flex;
+  padding: 1rem;
+  justify-content: flex-end;
+  align-items: center;
+  max-width: 1350px;
+  margin: auto;
+  gap: 0.25rem;
+  flex-wrap: wrap;
+}
+
+nav a {
+  color: var(--dark-charcoal);
+  float: left;
+  text-align: center;
+  padding: 0.875rem 1rem;
+  text-decoration: none;
+  font-size: 1.0625rem;
+  border-radius: 100vw;
+}
+
+nav a:hover {
+  background-color: var(--dark-charcoal) !important;
+  color: var(--soft-ivory);
+}
+
+/* Create a logo link inside the navigation bar */
+nav a.logo {
+  margin-right: auto;
+  font-size: 2rem;
+  font-family: Fraunces;
+}
+
+nav a.cta {
+  color: var(--soft-ivory);
+  background-color: var(--sage-700);
+}
+
+/* Hide the link that should open and close the topnav on small screens */
+nav a.ham {
+  display: none;
+}
+
+article {
+  max-width: 1350px;
+  margin: auto;
+  padding: 1rem;
+}
+
+#nav-spacer {
+  height: 5.75rem; /* 2 + (0.875 * 2) + (1 * 2) */
+}
+
+/* article h1:first-child, article h2:first-child { */
+  /* margin-top: 0; */
+/* } */
+
+/* section::after { */
+  /* content: ""; */
+  /* display: block; */
+  /* margin-inline: auto; */
+  /* width: 10ch; */
+  /* border-bottom: 1px solid var(--sage-400); */
+/* } */
+
+a.action {
+  color: var(--action-btn-col);
+  
+  float: left;
+  text-align: center;
+  padding: 0.5rem 0.875rem;
+  text-decoration: none;
+  font-size: 1.0625rem;
+  
+  border: 1px solid var(--action-btn-col);
+  border-radius: 100vw;
+}
+
+a.action:hover {
+  background-color: var(--action-btn-col) !important;
+  border-color: var(--action-btn-col) !important;
+  color: var(--action-btn-hover-col);
+}
+
+a.action.high {
+  background-color: var(--sage-700);
+  border-color: var(--sage-700);
+}
+
+.grid {
+  display: flex;
+  gap: 1rem; /* Adds even spacing before the border */
+}
+
+.grid div {
+  flex: 1 1 0;
+}
+
+.grid .desc {
+  border-right: 1px solid color-mix(in srgb, transparent 90%, var(--dark-charcoal));
+  padding-right: 1rem;
+}
+
+@media screen and (max-width: 1100px) {
+  .grid {
+    flex: initial;
+    flex-direction: column;
+  }
+  
+  .grid .desc {
+    border: none;
+    padding-right: 0;
+  }
+}
+
+.card {
+  box-shadow: 0 0.25rem 0.5rem 0 rgba(0,0,0,0.2);
+  transition: 0.3s;
+  height: 100%;
+}
+
+.card img {
+  width: 100%;
+}
+
+.card:hover {
+  box-shadow: 0 0.5rem 1rem 0 rgba(0,0,0,0.2);
+}
+
+.card .container {
+  padding: 0.25rem 1rem;
+}
+
+footer {
+  background-color: var(--sage-900);
+  color: var(--soft-ivory);
+}
+
+.sc-md { display: none; }
+.sc-sm { display: none; }
+
+@media screen and (max-width: 850px) {
+  .sc-md { display: initial; }
+  .sc-lg { display: none; }
+}
+
+@media screen and (max-width: 760px) {
+  .sc-sm { display: initial; }
+  .sc-md { display: none; }
+  nav a:not(.logo) { display: none; }
+  nav a.ham {
+    display: initial;
+  }
+  nav.responsive {
+    position: relative;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  nav.responsive a.ham {
+    position: absolute;
+    right: 1rem;
+    top: 1.625rem;
+  }
+  nav.responsive a:not(.ham) {
+    float: none;
+    display: block;
+    width: 100%;
+    text-align: left;
+  }
+  nav.responsive a.logo:hover ~ a.ham {
+    color: var(--soft-ivory);
+  }
+}
+
+/*************************************************************************************** SECTIONS ******/
+
+section#hero {
+  background: 
+    linear-gradient(90deg, #000000dd, #000000dd, transparent 70%),
+    url("hero.jpg") center / cover no-repeat;
+    
+  --action-btn-col: var(--soft-ivory);
+  --action-btn-hover-col: var(--dark-charcoal);
+  
+  border: none;
+  
+  padding-block: 4rem;
+}
+
+/* section#hero::after { */
+  /* all: initial; */
+/* } */
+
+section#hero article > div {
+  width: calc((100% / 12) * 7);
+  color: var(--soft-ivory);
+}
+
+@media screen and (max-width: 760px) {
+  section#hero article > div {
+    width: 100%;
+  }
+}
+
+section#about article {
+  display: flex;
+  gap: 2rem;
+}
+
+section#about article img {
+  width: min(100%, 300px);
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  align-self: flex-start;
+}
+
+@media screen and (max-width: 760px) {
+  section#about article {
+    flex-direction: column;
+  }
+}
+
+section#svc, section#rec {
+  background-color: var(--alabaster-cream);
+}
+
+section#svc article .grid li {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Slideshow container */
+.testimonials .slideshow-container {
+  position: relative;
+}
+
+/* Slides */
+.testimonials .slideshow-container blockquote {
+  display: none;
+  padding: 30px 30px 10px 30px;
+  text-align: center;
+}
+
+/* Next & previous buttons */
+.testimonials .slideshow-container .prev, .slideshow-container .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  margin-top: -30px;
+  padding: 16px;
+  font-weight: bold;
+  font-size: 20px;
+  border-radius: 100vw;
+  user-select: none;
+  font-size: 2rem;
+}
+
+/* Position the "next button" to the right */
+.testimonials .slideshow-container .next {
+  right: 1rem;
+}
+
+/* Position the "previous button" to the right */
+.testimonials .slideshow-container .prev {
+  left: 1rem;
+}
+
+/* On hover, add a black background color with a little bit see-through */
+.testimonials .slideshow-container .prev:hover, .testimonials .slideshow-container .next:hover {
+  background-color: rgba(0,0,0,0.8);
+  color: white;
+}
+
+/* The dot/bullet/indicator container */
+.testimonials .dot-container {
+    text-align: center;
+}
+
+/* The dots/bullets/indicators */
+.testimonials .dot-container .dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 2px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.6s ease;
+}
+
+/* Add a background color to the active dot/circle */
+.testimonials .dot-container .active, .testimonials .dot:hover {
+  background-color: #717171;
+}
+
+/* Add an italic font style to all quotes */
+.testimonials .slideshow-container q {font-style: italic;}
+
+/* Add a color to the client */
+.testimonials .slideshow-container .author {
+  color: var(--terracotta-600);
+}
