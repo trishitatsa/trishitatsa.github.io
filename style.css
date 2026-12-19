@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,100..900;1,9..144,100..900&display=swap');
 @import url("https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css");
 
 * { box-sizing: border-box; }
@@ -71,6 +71,29 @@ hgroup p {
 
 hgroup h2 {
   margin-top: 0;
+}
+
+a-badge {
+  --color: attr(color type(<color>), var(--badge-color, var(--terracotta-500)));
+  
+  display: inline-block;
+  color: oklch(from var(--color) calc((0.65 - l) * 1000) 0 0);
+  padding: 4px 10px;
+  border-radius: 25px;
+  background-color: var(--color);
+  margin-top: 8px;
+}
+
+.skip-link {
+  position: absolute;
+  top: -100px;
+  left: 0;
+  z-index: 100;
+}
+
+/* Bring the link into view only when a user tabs onto it */
+.skip-link:focus {
+  top: 0;
 }
 
 header {
@@ -151,7 +174,7 @@ article {
 a.action {
   color: var(--action-btn-col);
   
-  float: left;
+  white-space: nowrap;
   text-align: center;
   padding: 0.5rem 0.875rem;
   text-decoration: none;
@@ -164,12 +187,17 @@ a.action {
 a.action:hover {
   background-color: var(--action-btn-col) !important;
   border-color: var(--action-btn-col) !important;
-  color: var(--action-btn-hover-col);
+  color: var(--action-btn-hover-col) !important;
 }
 
 a.action.high {
   background-color: var(--sage-700);
   border-color: var(--sage-700);
+  color: var(--soft-ivory);
+}
+
+p.action-buttons {
+  line-height: 3rem; /* 1 + (0.5 * 2) */
 }
 
 .grid {
@@ -217,7 +245,7 @@ a.action.high {
 }
 
 footer {
-  background-color: var(--sage-900);
+  background-color: color-mix(in oklch, var(--sage-800), var(--sage-900));
   color: var(--soft-ivory);
 }
 
@@ -246,11 +274,16 @@ footer {
     right: 1rem;
     top: 1.625rem;
   }
-  nav.responsive a:not(.ham) {
+  nav.responsive a:not(.ham):not(.cta) {
     float: none;
     display: block;
     width: 100%;
     text-align: left;
+  }
+  nav.responsive a.cta {
+    float: none;
+    align-self: flex-end;
+    display: block;
   }
   nav.responsive a.logo:hover ~ a.ham {
     color: var(--soft-ivory);
@@ -313,6 +346,10 @@ section#svc, section#rec {
 section#svc article .grid li {
   margin-top: 0.5rem;
   margin-bottom: 0.5rem;
+}
+
+.testimonials {
+  height
 }
 
 /* Slideshow container */
