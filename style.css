@@ -44,9 +44,10 @@ body {
 h1, h2 {
   font-family: Fraunces, serif;
   font-weight: normal;
+  margin-block: 1rem;
 }
 
-h1 { font-size: 3.5rem; }
+h1 { font-size: 3rem; }
 h2 { font-size: 2rem; }
 
 h3 {
@@ -243,6 +244,7 @@ the-messy-stuff-manageable::after {
   .grid {
     flex: initial;
     flex-direction: column;
+    gap: 0.5rem;
   }
   
   .grid .desc {
@@ -272,6 +274,8 @@ the-messy-stuff-manageable::after {
 footer {
   background-color: color-mix(in oklch, var(--sage-800), var(--sage-900));
   color: var(--soft-ivory);
+  text-align: center;
+  padding-bottom: 1rem;
 }
 
 .sc-md { display: none; }

@@ -294,15 +294,16 @@
     <footer>
       <article>
         <p>
-          Code &copy; <a href="https://www.linkedin.com/in/rbmtiash/">Ridwan Bin Mohammad Tiash</a> 2026+<br>
-          Content &copy; <a href="https://www.linkedin.com/in/kftrisha/">Kaniz Fatema</a> 2026+
+          Code &copy; <a href="https://www.linkedin.com/in/rbmtiash/">Ridwan Bin Mohammad Tiash</a> 2026+, MIT Licensed.<br>
+          Content &copy; <a href="https://www.linkedin.com/in/kftrisha/">Kaniz Fatema</a> 2026+, All Rights Reserved.
         </p>
-        <p><small>The code is licensed under the MIT License, while the content is All Rights Reserved. See the README for details.</small></p>
       </article>
     </footer>
     
     <script type="module">
       import { prepare, layout } from '@chenglou/pretext';
+      
+      const H1_SIZE = 4; // This has to be the value in CSS + 1, idk why, but it works! :)))
     
       function expandNav() {
         let x = document.querySelector("nav");
@@ -357,7 +358,7 @@
           
           this.preparedText = prepare(phrases.reduce((max, current) => 
             current.length > max.length ? current : max
-          ), `${3.5 * rem}px Fraunces`);
+          ), `${H1_SIZE * rem}px Fraunces`);
           
           const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
@@ -366,7 +367,7 @@
           let deleting = false;
           let timer;
           
-          const adjust = () => this.parentElement.style.height = layout(this.preparedText, this.parentElement.clientWidth, Math.floor(1.25 * 3.5 * rem)).height + "px";
+          const adjust = () => this.parentElement.style.height = layout(this.preparedText, this.parentElement.clientWidth, Math.ceil(1.25 * H1_SIZE * rem)).height + "px";
           
           adjust();
           window.addEventListener("resize", adjust);
